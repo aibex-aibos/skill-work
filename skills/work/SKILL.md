@@ -54,7 +54,7 @@ Vergleiche `X` ohne Groß-/Kleinschreibung mit dem Ordnernamen jedes Projekts, i
 
 ## 4. Projekt fehlt
 
-Schlag Ort und vollen Namen nach der Namensregel des Vaults vor (Kürzel des Elternprojekts plus ein Buchstabe, dann `-` und der Name, z. B. `MSX-Name` unter `M-Module/MS-Skills`) und frag, ob du das Projekt anlegen sollst. Bei Nein: nichts anlegen, ende. Bei Ja: Ordner anlegen und `/aibos-init` für ihn ausführen (Kernel-Skill `aibos-init`, nach seinen Regeln mit Plan und Ja), danach weiter mit Schritt 7.
+Schlag Ort und vollen Namen nach der Namensregel des Vaults vor (Kürzel des Elternprojekts plus ein Buchstabe, dann `-` und der Name, z. B. `MSX-Name` unter `M-Module/MS-Skills`). Das Kürzel muss unter den Projekten aus Schritt 2 noch frei sein; ist der naheliegende Buchstabe vergeben, nimm den nächsten freien und sag das. Dann frag, ob du das Projekt anlegen sollst. Bei Nein: nichts anlegen, ende. Bei Ja: Ordner anlegen und `/aibos-init` für ihn ausführen (Kernel-Skill `aibos-init`, nach seinen Regeln mit Plan und Ja), danach weiter mit Schritt 7.
 
 ## 5. Laufende Session im Projekt
 
@@ -66,9 +66,9 @@ Hol mit `list_sessions` (`include_archived: true`, `limit: 200`) die Sessions un
 
 1. **Letzten Chat holen (Empfohlen):** nenne Titel und Datum.
 2. **Neue Subsession:** weiter mit Schritt 7.
-3. **Älteren Chat wählen:** nur, wenn es mehr als einen gibt; danach eine Auswahl mit den nächsten bis zu 5 (Titel, Datum).
+3. **Älteren Chat wählen:** nur, wenn es mehr als einen gibt; danach eine Auswahl mit den nächsten bis zu 4 (Titel, Datum); mehr fasst das Auswahlwerkzeug nicht.
 
-Holen: `unarchive_session` mit der `sessionId`; die App fragt dabei unter Umständen selbst nach. Danach nenne den Chat als Link `[<title>](#<sessionId>)` und ende. Du schreibst nichts in den geholten Chat.
+Holen: `unarchive_session` mit der `sessionId` und im Feld `session` einer kurzen Beschreibung aus Titel und Projekt (z. B. „- AA-AIbex-AIBOS 0.7.2 in AA-AIbex-AIBOS“); ohne sie kann der Auto-Modus den Aufruf nicht prüfen. Die App fragt dabei unter Umständen selbst nach. Danach nenne den Chat als Link `[<title>](#<sessionId>)` und ende. Du schreibst nichts in den geholten Chat.
 
 ## 7. Neue Subsession
 
@@ -79,7 +79,7 @@ Ruf `start_session` auf mit:
 | `initiation` | `user_asked` |
 | `context` | `fresh` |
 | `cwd` | der absolute Projektpfad |
-| `title` | der Ordnername des Projekts |
+| `title` | `- ` gefolgt vom Ordnernamen des Projekts, z. B. `- AA-AIbex-AIBOS` |
 | `prompt` | „Mach den Startup nach deinen Regeln. Danach frag kurz, was zu tun ist, und warte.“ |
 | `background` | ein bis zwei Sätze: Der User hat mit „work in <X>“ in dieses Projekt gewechselt; die Session arbeitet im Projekt `<Ordnername>` des Vaults `<Vault-Root>`. |
 
