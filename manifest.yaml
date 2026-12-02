@@ -1,5 +1,5 @@
 name: skill-work
-version: 0.1.0
+version: 0.1.0-rc1
 type: skill
 description: Wechselt mit "work in X" in ein anderes Projekt des Vaults - startet dort eine Subsession, holt einen archivierten Chat zurück oder legt das Projekt an
 requires:
